@@ -85,9 +85,9 @@ else:
     st.write("Lower inspection scores generally indicate fewer violation points. However, an inspection score alone does not provide a complete picture of a coffee shop's overall quality.")
 
     # Questions This Dashboard Explores, Entry 2 on Worksheet 1
-    '''How many total inspection records and coffee shops are in the file?
-        How many violations are marked "Critical" versus "Not Critical"?
-        What do the inspection scores look like? '''
+    #How many total inspection records and coffee shops are in the file?
+    #    How many violations are marked "Critical" versus "Not Critical"?
+    #   What do the inspection scores look like? '''
     
     st.subheader("Questions We Are Exploring")
     st.write("1. Which violations occur most frequently at Manhattan coffee shops?")
@@ -147,22 +147,22 @@ else:
 
     # Bar Chart 1: Most Common Violations, Entry 1 on Worksheet 1
             #Code not used from AI
-        '''st.subheader("Most Common Coffee Shop Violations")
+        #st.subheader("Most Common Coffee Shop Violations")
 
-            top6 = df["violation_description"].dropna().astype(str).str.strip().value_counts().head(6)
-            wrapped_labels = ["\n".join(textwrap.wrap(desc, width=65)) for desc in top6.index]
+         #   top6 = df["violation_description"].dropna().astype(str).str.strip().value_counts().head(6)
+         #   wrapped_labels = ["\n".join(textwrap.wrap(desc, width=65)) for desc in top6.index]
 
-            fig, ax = plt.subplots(figsize=(7.5, 4.2))
-            ax.barh(wrapped_labels[::-1], top6.values[::-1], color="steelblue")
-            ax.tick_params(axis="y", labelsize=6.5)
-            ax.tick_params(axis="x", labelsize=7.5)
-            ax.set_title("Top 6 Coffee Shop Violations", fontsize=9.5)
-            ax.set_xlabel("Number of Violations", fontsize=8)
-            ax.set_ylabel("Violation Type", fontsize=8)
-            ax.grid(axis="x", linestyle="--", alpha=0.4)
-            fig.subplots_adjust(left=0.52, right=0.96, top=0.90, bottom=0.14)
+         #   fig, ax = plt.subplots(figsize=(7.5, 4.2))
+         #   ax.barh(wrapped_labels[::-1], top6.values[::-1], color="steelblue")
+         #  ax.tick_params(axis="y", labelsize=6.5)
+         #  ax.tick_params(axis="x", labelsize=7.5)
+         #  ax.set_title("Top 6 Coffee Shop Violations", fontsize=9.5)
+         #  ax.set_xlabel("Number of Violations", fontsize=8)
+         #  ax.set_ylabel("Violation Type", fontsize=8)
+         #  ax.grid(axis="x", linestyle="--", alpha=0.4)
+         #  fig.subplots_adjust(left=0.52, right=0.96, top=0.90, bottom=0.14)
 
-            st.pyplot(fig)'''
+         #  st.pyplot(fig)
     st.divider()
     st.subheader("Most Common Coffee Shop Violations")
 
@@ -239,10 +239,10 @@ else:
 
 # Customized Map, Entry 2 on Worksheet 1
     #Code not used from AI
-    '''view_state = pdk.ViewState(latitude=0.0, longitude=-30.0,  zoom=3,)
-            layer = pdk.Layer("ScatterplotLayer", data=df, get_position="[lat, lon]",  get_radius=150, get_color=[0, 100, 200], pickable=False,)
-            deck = pdk.Deck(map_style=None,initial_view_state=view_state, layers=[layer],)
-            st.pydeck_chart(deck)'''
+    #view_state = pdk.ViewState(latitude=0.0, longitude=-30.0,  zoom=3,)
+     #       layer = pdk.Layer("ScatterplotLayer", data=df, get_position="[lat, lon]",  get_radius=150, get_color=[0, 100, 200], pickable=False,)
+     #       deck = pdk.Deck(map_style=None,initial_view_state=view_state, layers=[layer],)
+     #       st.pydeck_chart(deck)
 st.divider()
 
 st.subheader("Manhattan Coffee Shop Map")
