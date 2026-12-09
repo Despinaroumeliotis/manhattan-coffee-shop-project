@@ -176,7 +176,7 @@ else:
         labels.append("Violation " + str(i + 1) + ": " + short_name)
 
     fig, ax = plt.subplots(figsize=(12, 6))
-    
+
     ax.barh(labels[::-1], stats.values[::-1], color="#E78AC3", height=0.6)
     ax.set_title("Top 6 Coffee Shop Violations", fontsize=16)
     ax.set_xlabel("Number of Violations", fontsize=12)
@@ -223,7 +223,8 @@ grade_stats = (filtered.dropna(subset=["score_num"]).groupby("grade_clean")["sco
 
 if not grade_stats.empty:
     fig2, ax2 = plt.subplots(figsize=(8, 5))
-    ax2.bar(grade_stats.index, grade_stats.values, color="#D896FF")
+    bar_colors = [GRADE_DETAILS.get(g, GRADE_DETAILS["MISSING"])["color"] for g in grade_stats.index]
+    ax2.bar(grade_stats.index, grade_stats.values, color=bar_colors)
     ax2.set_title("Average Inspection Score by Grade", fontsize=15)
     ax2.set_xlabel("Inspection Grade")
     ax2.set_ylabel("Average Score (Points)")
