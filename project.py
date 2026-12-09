@@ -13,7 +13,7 @@ This dashboard is designed to help Manhattan residents or tourists find a coffee
 LLM Used: Gemini
 References: Streamlit, Pandas, Matplotlib, and PyDeck documentation.
 
-App URL: [Add published Streamlit URL]
+App URL: https://manhattan-coffee-shop-project.streamlit.app/
 """
 
 import streamlit as st
@@ -60,6 +60,15 @@ if severity == "Critical":
     filtered = filtered[filtered["critical_flag"] == "Critical"]
 elif severity == "Not Critical":
     filtered = filtered[filtered["critical_flag"] == "Not Critical"]
+
+GRADE_DETAILS = {
+    "A": {"label": "Grade A (0–13 pts)", "color": "#F48FB1", "meaning": "Lowest violation score range.",},
+    "B": {"label": "Grade B (14–27 pts)", "color": "#CE93D8", "meaning": "Moderate violation score range.",},
+    "C": {"label": "Grade C (28+ pts)", "color": "#AD1457", "meaning": "Higher violation score range.",},
+    "N": {"label": "Grade N (Pending)", "color": "#BA68C8", "meaning": "Initial inspection; grade pending.",},
+    "Z": {"label": "Grade Z (Pending)", "color": "#EC407A", "meaning": "Re-inspection pending review.",}, 
+    "MISSING": {"label": "No Grade Listed", "color": "#6A1B9A", "meaning": "Administrative or ungraded visit.",},
+    }
 
 # Check for Empty Data
 if filtered.empty:
@@ -114,6 +123,7 @@ else:
         if not grade_data.empty:
             grade_average = grade_data["score_num"].mean()
             st.success("Average inspection score for Grade " + selected_grade + ": " + str(round(grade_average, 2)))
+            st.write(GRADE_DETAILS.get(selected_grade, GRADE_DETAILS["MISSING"])["meaning"])
             st.write("Number of inspections:", len(grade_data))
         else:
             st.info("No inspection scores are available for this grade.")
@@ -181,16 +191,29 @@ else:
    
 # Display full violation descriptions, worksheet 2, error 1
 st.caption("Full descriptions of the six most common violations:")
-stats = filtered["violation_clean"].value_counts().head(6)
-for i, v in enumerate(stats.index):
-    #fixed mojibake i dont really know
-    v = v.replace("â€œ", '"')
-    v = v.replace("â€", '"')
-    v = v.replace("â€™", "'")
-    v = v.replace("â€“", "-")
-    v = v.replace("â€”", "-")
-    st.write(str(i + 1) + ". " + v)
+#fixing mojibake/weird characters
+# ---  AI VERSION (commented out for revision trail) ---
+# def clean_violation_text_ai(raw_series):
+#     cleaned_list = []
+#     replacements = [("â€œ", '"'), ("â€", '"'), ("â€™", "'"), ("â€“", "-"), ("â€”", "-")]
+#     for item in raw_series:
+#         if pd.isna(item):
+#             text = "No description recorded"
+#         else:
+#             text = str(item).strip()
+#             for bad, good in replacements:
+#                 text = text.replace(bad, good)
+#         cleaned_list.append(text)
+#     return pd.Series(cleaned_list, index=raw_series.index)
 
+# my version
+def clean_violation_text(series):
+    # Step 1: Fill missing cells and trim extra spaces
+    text = series.fillna("No description recorded").astype(str).str.strip()
+    # Step 2: Fix broken apostrophes, quotes, and dashes from Excel encoding
+    for bad, good in [("â€™", "'"), ("â€œ", '"'), ("â€", '"'), ("â€“", "-"), ("â€”", "-")]:
+        text = text.str.replace(bad, good, regex=False)
+    return text
 
 # Bar Chart 2: Average Score by Grade
 st.divider()
@@ -200,7 +223,8 @@ grade_stats = (filtered.dropna(subset=["score_num"]).groupby("grade_clean")["sco
 
 if not grade_stats.empty:
     fig2, ax2 = plt.subplots(figsize=(8, 5))
-    ax2.bar(grade_stats.index, grade_stats.values, color="#B69AE8")
+    bar_colors = [GRADE_DETAILS.get(g, GRADE_DETAILS["MISSING"])["color"] for g in grade_stats.index]
+    ax2.bar(grade_stats.index, grade_stats.values, color=bar_colors)
     ax2.set_title("Average Inspection Score by Grade", fontsize=15)
     ax2.set_xlabel("Inspection Grade")
     ax2.set_ylabel("Average Score (Points)")
