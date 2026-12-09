@@ -215,17 +215,14 @@ def clean_violation_text(series):
         text = text.str.replace(bad, good, regex=False)
     return text
 # Display full violation descriptions
+# Display full violation descriptions in paragraph form
 st.caption("Full descriptions of the six most common violations:")
 
 full_descriptions = clean_violation_text(pd.Series(stats.index)).tolist()
 
-details = pd.DataFrame({
-    "Violation": [f"Violation {i+1}" for i in range(len(stats))],
-    "Full Description": full_descriptions,
-    "Number of Violations": stats.values
-})
-
-st.dataframe(details, use_container_width=True, hide_index=True)
+for i, (desc, count) in enumerate(zip(full_descriptions, stats.values), start=1):
+    st.markdown(f"**Violation {i}** ({count} violations): {desc}")
+    
 # Bar Chart 2: Average Score by Grade
 st.divider()
 st.subheader("Average Inspection Score by Grade")
