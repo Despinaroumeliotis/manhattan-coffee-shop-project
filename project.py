@@ -190,7 +190,7 @@ else:
     st.pyplot(fig, use_container_width=True)
    
 # Display full violation descriptions, worksheet 2, error 1
-st.caption("Full descriptions of the six most common violations:")
+
 #fixing mojibake/weird characters
 # ---  AI VERSION (commented out for revision trail) ---
 # def clean_violation_text_ai(raw_series):
@@ -214,7 +214,18 @@ def clean_violation_text(series):
     for bad, good in [("â€™", "'"), ("â€œ", '"'), ("â€", '"'), ("â€“", "-"), ("â€”", "-")]:
         text = text.str.replace(bad, good, regex=False)
     return text
+# Display full violation descriptions
+st.caption("Full descriptions of the six most common violations:")
 
+full_descriptions = clean_violation_text(pd.Series(stats.index)).tolist()
+
+details = pd.DataFrame({
+    "Violation": [f"Violation {i+1}" for i in range(len(stats))],
+    "Full Description": full_descriptions,
+    "Number of Violations": stats.values
+})
+
+st.dataframe(details, use_container_width=True, hide_index=True)
 # Bar Chart 2: Average Score by Grade
 st.divider()
 st.subheader("Average Inspection Score by Grade")
