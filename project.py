@@ -69,7 +69,6 @@ GRADE_DETAILS = {
     "Z": {"label": "Grade Z (Pending)", "color": "#EC407A", "meaning": "Re-inspection pending review.",}, 
     "MISSING": {"label": "No Grade Listed", "color": "#6A1B9A", "meaning": "Administrative or ungraded visit.",},
     }
-bar_colors = [GRADE_DETAILS.get(g, GRADE_DETAILS["MISSING"])["color"] for g in grade_stats.index]
 
 # Check for Empty Data
 if filtered.empty:
@@ -178,7 +177,7 @@ else:
 
     fig, ax = plt.subplots(figsize=(12, 6))
     
-    ax.barh(labels[::-1], stats.values[::-1], color=bar_colors, height=0.6)
+    ax.barh(labels[::-1], stats.values[::-1], color=#F67BB6, height=0.6)
     ax.set_title("Top 6 Coffee Shop Violations", fontsize=16)
     ax.set_xlabel("Number of Violations", fontsize=12)
     ax.set_ylabel("Violation Type", fontsize=12)
