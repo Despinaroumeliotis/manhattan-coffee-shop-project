@@ -177,15 +177,17 @@ else:
 
     fig, ax = plt.subplots(figsize=(12, 6))
 
-    bar_colors = [GRADE_DETAILS.get(g, GRADE_DETAILS["MISSING"])["color"] for g in grade_stats.index]
-    ax.bar(grade_stats.index, grade_stats.values, color=bar_colors)
-    ax.set_title("Top 6 Coffee Shop Violations", fontsize=16)
-    ax.set_xlabel("Number of Violations", fontsize=12)
-    ax.set_ylabel("Violation Type", fontsize=12)
-    ax.tick_params(axis="y", labelsize=10)
-    ax.tick_params(axis="x", labelsize=11)
-    ax.grid(axis="x", linestyle="--", alpha=0.4)
+    grade_stats = (filtered.dropna(subset=["score_num"]).groupby("grade_clean")["score_num"].mean().sort_values())
 
+    if not grade_stats.empty:    
+        ax.barh(labels[::-1], stats.values[::-1], color="#E78AC3", height=0.6)
+        ax.set_title("Top 6 Coffee Shop Violations", fontsize=16)
+        ax.set_xlabel("Number of Violations", fontsize=12)
+        ax.set_ylabel("Violation Type", fontsize=12)
+        ax.tick_params(axis="y", labelsize=10)
+        ax.tick_params(axis="x", labelsize=11)
+        ax.grid(axis="x", linestyle="--", alpha=0.4)
+        
     plt.tight_layout()
 
     st.pyplot(fig, use_container_width=True)
