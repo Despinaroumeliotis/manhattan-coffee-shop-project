@@ -1,4 +1,3 @@
-
 """
 Manhattan Coffee Shop Inspection Explorer
 
@@ -9,8 +8,7 @@ Section: 6
 Dataset: manhattan_coffee_shop_violations.xlsx
 
 Description:
-An interactive dashboard for exploring Manhattan coffee shop
-inspection scores, violations, grades, and locations.
+This dashboard is designed to help Manhattan residents or tourists find a coffee shop that meets their preferences on grade, inspection score, and violation history.
 
 LLM Used: Gemini
 References: Streamlit, Pandas, Matplotlib, and PyDeck documentation.
@@ -194,62 +192,62 @@ for i, v in enumerate(stats.index):
     st.write(str(i + 1) + ". " + v)
 
 
-    # Bar Chart 2: Average Score by Grade
-    st.divider()
-    st.subheader("Average Inspection Score by Grade")
+# Bar Chart 2: Average Score by Grade
+st.divider()
+st.subheader("Average Inspection Score by Grade")
 
-    grade_stats = (filtered.dropna(subset=["score_num"]).groupby("grade_clean")["score_num"].mean().sort_values())
+grade_stats = (filtered.dropna(subset=["score_num"]).groupby("grade_clean")["score_num"].mean().sort_values())
 
-    if not grade_stats.empty:
-        fig2, ax2 = plt.subplots(figsize=(8, 5))
-        ax2.bar(grade_stats.index, grade_stats.values, color="#B69AE8")
-        ax2.set_title("Average Inspection Score by Grade", fontsize=15)
-        ax2.set_xlabel("Inspection Grade")
-        ax2.set_ylabel("Average Score (Points)")
-        ax2.grid(axis="y", linestyle="--", alpha=0.4)
+if not grade_stats.empty:
+    fig2, ax2 = plt.subplots(figsize=(8, 5))
+    ax2.bar(grade_stats.index, grade_stats.values, color="#B69AE8")
+    ax2.set_title("Average Inspection Score by Grade", fontsize=15)
+    ax2.set_xlabel("Inspection Grade")
+    ax2.set_ylabel("Average Score (Points)")
+    ax2.grid(axis="y", linestyle="--", alpha=0.4)
 
-        plt.tight_layout()
-        st.pyplot(fig2, use_container_width=True)
+    plt.tight_layout()
+    st.pyplot(fig2, use_container_width=True)
 
-    else:
-        st.info("No numeric inspection scores are available for this selection.")
+else:
+    st.info("No numeric inspection scores are available for this selection.")
 
 
-    # Customized Map, Entry 2 on Worksheet 1
-        #Code not used from AI
-        '''view_state = pdk.ViewState(latitude=0.0, longitude=-30.0,  zoom=3,)
-                layer = pdk.Layer("ScatterplotLayer", data=df, get_position="[lat, lon]",  get_radius=150, get_color=[0, 100, 200], pickable=False,)
-                deck = pdk.Deck(map_style=None,initial_view_state=view_state, layers=[layer],)
-                st.pydeck_chart(deck)'''
-    st.divider()
+# Customized Map, Entry 2 on Worksheet 1
+    #Code not used from AI
+    '''view_state = pdk.ViewState(latitude=0.0, longitude=-30.0,  zoom=3,)
+            layer = pdk.Layer("ScatterplotLayer", data=df, get_position="[lat, lon]",  get_radius=150, get_color=[0, 100, 200], pickable=False,)
+            deck = pdk.Deck(map_style=None,initial_view_state=view_state, layers=[layer],)
+            st.pydeck_chart(deck)'''
+st.divider()
 
-    st.subheader("Manhattan Coffee Shop Map")
+st.subheader("Manhattan Coffee Shop Map")
 
-    map_df = filtered.copy()
+map_df = filtered.copy()
 
-    map_df["latitude"] = pd.to_numeric(map_df["latitude"], errors="coerce")
+map_df["latitude"] = pd.to_numeric(map_df["latitude"], errors="coerce")
 
-    map_df["longitude"] = pd.to_numeric(map_df["longitude"], errors="coerce")
+map_df["longitude"] = pd.to_numeric(map_df["longitude"], errors="coerce")
 
-    map_df = map_df.dropna(subset=["latitude", "longitude"])
+map_df = map_df.dropna(subset=["latitude", "longitude"])
 
-    if map_df.empty:
-        st.info("No map locations are available.")
-    else:
+if map_df.empty:
+    st.info("No map locations are available.")
+else:
 
-        # Center map over Manhattan
-        view_state = pdk.ViewState(latitude=40.7580, longitude=-73.9855, zoom=11, pitch=0)
+    # Center map over Manhattan
+    view_state = pdk.ViewState(latitude=40.7580, longitude=-73.9855, zoom=11, pitch=0)
 
-        # Coffee Shop Locations
-        layer1 = pdk.Layer("ScatterplotLayer", data=map_df, get_position="[longitude, latitude]", get_radius=55, get_color=[231, 84, 155], pickable=True)
+    # Coffee Shop Locations
+    layer1 = pdk.Layer("ScatterplotLayer", data=map_df, get_position="[longitude, latitude]", get_radius=55, get_color=[231, 84, 155], pickable=True)
 
-        # Map Tool Tips
-        tool_tip = {"html": "<b>{dba_clean}</b><br/>" "ZIP: {zip_clean}<br/>" "Grade: {grade_clean}<br/>" "Score: {score_num}", "style": {"backgroundColor": "#E78AC3", "color": "white"}}
-        map = pdk.Deck(map_style=None, initial_view_state=view_state, layers=[layer1], tooltip=tool_tip)
+    # Map Tool Tips
+    tool_tip = {"html": "<b>{dba_clean}</b><br/>" "ZIP: {zip_clean}<br/>" "Grade: {grade_clean}<br/>" "Score: {score_num}", "style": {"backgroundColor": "#E78AC3", "color": "white"}}
+    map = pdk.Deck(map_style=None, initial_view_state=view_state, layers=[layer1], tooltip=tool_tip)
 
-        st.pydeck_chart(map, height=600, use_container_width=True)
+    st.pydeck_chart(map, height=600, use_container_width=True)
 
-    # Final Note
-    st.divider()
-    st.caption(
-        "Data source: NYC Department of Health and Mental Hygiene. Inspection results represent recorded inspection information and should not be treated as a guarantee of current conditions.")
+# Final Note
+st.divider()
+st.caption(
+    "Data source: NYC Department of Health and Mental Hygiene. Inspection results represent recorded inspection information and should not be treated as a guarantee of current conditions.")
