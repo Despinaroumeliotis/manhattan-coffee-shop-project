@@ -176,8 +176,9 @@ else:
         labels.append("Violation " + str(i + 1) + ": " + short_name)
 
     fig, ax = plt.subplots(figsize=(12, 6))
-
-    ax.barh(labels[::-1], stats.values[::-1], color="#E78AC3", height=0.6)
+    
+    bar_colors = [GRADE_DETAILS.get(g, GRADE_DETAILS["MISSING"])["color"] for g in grade_stats.index]
+    ax.barh(labels[::-1], stats.values[::-1], color=bar_colors, height=0.6)
     ax.set_title("Top 6 Coffee Shop Violations", fontsize=16)
     ax.set_xlabel("Number of Violations", fontsize=12)
     ax.set_ylabel("Violation Type", fontsize=12)
